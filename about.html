@@ -1,20 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Us | Matchstickmindpuzzle</title>
-<meta name="description" content="Discover the thinking behind Matchstickmindpuzzle.">
-<meta name="theme-color" content="#0c101a">
-<style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c101a;--panel:#171d2a;--gold:#ffba49;--muted:#aeb7c9;--border:#282e3b;--text:#fff} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.75} header{background:#101520;border-bottom:1px solid var(--border)} nav{max-width:1200px;margin:auto;padding:22px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap} .brand{font-size:clamp(18px,4vw,25px);font-weight:800;color:var(--gold);text-decoration:none;overflow-wrap:anywhere} .links{display:flex;flex-wrap:wrap;gap:18px} .links a,footer a{color:var(--muted);font-size:14px;text-decoration:none} .links a:hover,.links a[aria-current=page],footer a:hover{color:var(--gold)} .hero{text-align:center;padding:64px 20px 46px;background:radial-gradient(ellipse at top,#332719 0%,#121722 43%,#0c101a 80%)} .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:700} h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:12px 0} .hero p{color:var(--muted);max-width:720px;margin:12px auto} main{max-width:900px;margin:auto;padding:0 24px 64px} .panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:clamp(20px,4vw,40px);margin:0 0 24px} h2{font-size:23px;line-height:1.4;color:var(--gold);margin:28px 0 10px} h2:first-child{margin-top:0} p,li{color:#d3dae6} ul,ol{padding-left:25px} li+li{margin-top:8px} a{color:var(--gold);overflow-wrap:anywhere} a:focus-visible{outline:2px solid var(--gold);outline-offset:4px} .btn{display:inline-block;background:var(--gold);color:#15110a;padding:12px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin:8px 0} .draft{border:1px solid #a97637;background:#30261a;border-radius:12px;padding:14px 18px;margin-bottom:22px;color:#ffe1a8} .draft strong{color:#ffcf78} .pending{color:#ffd38d;font-weight:bold;overflow-wrap:anywhere} footer{background:#080b12;text-align:center;padding:36px 20px;border-top:1px solid var(--border)} footer .links{justify-content:center;margin:16px 0} footer p{color:var(--muted);font-size:13px} @media(max-width:768px){nav{justify-content:center;text-align:center}.links{justify-content:center;gap:12px}.hero{padding:44px 18px 30px}main{padding:0 16px 40px}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Matchstickmindpuzzle</title>
+    <meta name="description" content="Discover the thinking behind Matchstickmindpuzzle.">
+    <meta name="theme-color" content="#fdfaf6">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #fdfaf6;
+            --surface: #ffffff;
+            --primary: #c0392b;
+            --text-main: #2c2c2c;
+            --text-muted: #7f8c8d;
+            --border: #f0ebe1;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.75;
+            padding-bottom: 80px; /* Space for mobile nav */
+        }
+
+        /* --- Header / Top Bar --- */
+        header {
+            background: var(--bg);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .brand-top {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .brand-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        /* --- Main Content Area --- */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 6vw, 42px);
+            color: var(--text-main);
+            margin: 10px 0;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 15px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px 24px 60px;
+        }
+
+        /* --- Content Panel --- */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--text-main);
+            margin: 32px 0 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        h2:first-of-type {
+            margin-top: 10px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #a93226;
+            text-decoration: none;
+        }
+
+        /* --- Footer Links --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 20px 0;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            gap: 4px;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 22px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .hero {
+                padding: 30px 16px 10px;
+            }
+            main {
+                padding: 10px 16px 40px;
+            }
+            .panel {
+                padding: 20px 16px;
+            }
+        }
+    </style>
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="index.html">Matchstickmindpuzzle</a><div class="links"><a href="index.html">Home</a><a href="about.html" aria-current="page">About Us</a><a href="contact.html">Contact Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="data-deletion.html">Data Deletion</a></div></nav></header>
-<section class="hero"><div class="eyebrow">THINK • MOVE • SOLVE</div><h1>About Us</h1><p>Discover the thinking behind Matchstickmindpuzzle.</p></section>
-<main><article class="panel"><h2>Welcome to Matchstickmindpuzzle</h2><p>Matchstickmindpuzzle is a puzzle game built around a simple idea: a small change can make a big difference. Matchstick arrangements invite players to look at a problem from a new perspective and explore possible solutions.</p>
-<h2>Our Approach</h2><p>Our aim is to make logic puzzles approachable, enjoyable and satisfying. Rather than relying on speed alone, matchstick puzzles encourage observation, patience and creative problem-solving.</p>
-<h2>Think. Move. Solve.</h2><p>Whether you enjoy a quick challenge or prefer to spend time exploring a puzzle, we hope the game offers an engaging way to unwind and think creatively.</p>
-<h2>Get in Touch</h2><p>We welcome feedback, suggestions and reports of problems. Please visit our <a href="contact.html">Contact Support</a> page for assistance. You can also read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-and-conditions.html">Terms &amp; Conditions</a>.</p><a class="btn" href="index.html">Back to Home</a></article></main>
-<footer><a class="brand" href="index.html">Matchstickmindpuzzle</a><p>Think differently. Play creatively.</p><div class="links"><a href="index.html">Home</a><a href="about.html" aria-current="page">About Us</a><a href="contact.html">Contact Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="data-deletion.html">Data Deletion</a></div><p>&copy; 2026 Matchstickmindpuzzle. All rights reserved.</p></footer>
+
+    <!-- Top Bar -->
+    <header>
+        <a href="index.html" class="brand-container">
+            <span class="brand-top">MATCHSTICK</span>
+            <span class="brand-main">MIND PUZZLE</span>
+        </a>
+        <!-- Desktop Navigation Links -->
+        <div class="footer-links" style="margin: 0;">
+            <a href="index.html">Home</a>
+            <a href="about.html" style="color: var(--primary);">About Us</a>
+            <a href="contact.html">Contact Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="data-deletion.html">Data Deletion</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">THINK • MOVE • SOLVE</div>
+        <h1>About Us</h1>
+        <p>Discover the thinking behind Matchstickmindpuzzle.</p>
+    </section>
+
+    <main>
+        <article class="panel">
+            <h2>Welcome to Matchstickmindpuzzle</h2>
+            <p>Matchstickmindpuzzle is a puzzle game built around a simple idea: a small change can make a big difference. Matchstick arrangements invite players to look at a problem from a new perspective and explore possible solutions.</p>
+
+            <h2>Our Approach</h2>
+            <p>Our aim is to make logic puzzles approachable, enjoyable and satisfying. Rather than relying on speed alone, matchstick puzzles encourage observation, patience and creative problem-solving.</p>
+
+            <h2>Think. Move. Solve.</h2>
+            <p>Whether you enjoy a quick challenge or prefer to spend time exploring a puzzle, we hope the game offers an engaging way to unwind and think creatively.</p>
+
+            <h2>Get in Touch</h2>
+            <p>We welcome feedback, suggestions and reports of problems. Please visit our <a href="contact.html">Contact Support</a> page for assistance. You can also read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-and-conditions.html">Terms &amp; Conditions</a>.</p>
+
+            <a class="btn" href="index.html">Back to Home</a>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="brand-container" style="align-items: center;">
+            <span class="brand-top">MATCHSTICK</span>
+            <span class="brand-main">MIND PUZZLE</span>
+        </a>
+        <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">Think differently. Play creatively.</p>
+        
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="data-deletion.html">Data Deletion</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Matchstickmindpuzzle. All rights reserved.</p>
+    </footer>
+
+    <!-- Bottom Navigation (Mobile App style) -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="about.html" class="nav-item active">
+            <span class="nav-icon">ℹ️</span>
+            <span>About</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+            <span class="nav-icon">✉️</span>
+            <span>Contact</span>
+        </a>
+        <a href="privacy-policy.html" class="nav-item">
+            <span class="nav-icon">🔒</span>
+            <span>Privacy</span>
+        </a>
+    </nav>
+
 </body>
 </html>
