@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Matchstickmindpuzzle | Official Website</title>
-
-    <meta name="description" content="Welcome to Matchstickmindpuzzle, a matchstick puzzle game designed for logic, creative thinking and brain challenges.">
-
+    <title>Matchstick Mind Puzzle | Official Game</title>
+    <meta name="description" content="Play Matchstick Mind Puzzle. Exercise your brain with 6 exciting game modes including Math Puzzles, Riddles, Memory Match, and more.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0c101a">
+    <meta name="theme-color" content="#f5f0ea">
+
+    <!-- Google Fonts for the App-like look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -19,513 +21,635 @@
         }
 
         :root {
-            --background: #0c101a;
-            --surface: #171d2a;
-            --gold: #ffba49;
-            --text: #ffffff;
-            --muted: #aeb7c9;
-            --border: #282e3b;
+            --bg: #fdfaf6;
+            --surface: #ffffff;
+            --primary: #c0392b;
+            --text-main: #2c2c2c;
+            --text-muted: #7f8c8d;
+            --border: #f0ebe1;
+            
+            /* Game Mode Colors */
+            --mode-matchstick: #e74c3c;
+            --mode-math: #2980b9;
+            --mode-riddle: #8e44ad;
+            --mode-block: #27ae60;
+            --mode-memory: #3498db;
+            --mode-word: #d35400;
+            
+            /* UI Accents */
+            --gold: #f1c40f;
+            --gold-light: #fef9e7;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 1.7;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 80px; /* Space for bottom nav */
         }
 
+        /* --- Header / Top Bar --- */
         header {
-            background: #101520;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: auto;
-            padding: 22px 25px;
+            background: var(--bg);
+            padding: 20px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border);
         }
 
-        .brand {
-            color: var(--gold);
-            font-size: clamp(18px, 4vw, 25px);
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        .nav-links {
+        .brand-container {
             display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
+            flex-direction: column;
         }
 
-        .nav-links a {
-            color: var(--muted);
+        .brand-top {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .brand-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 0.5px;
             text-decoration: none;
-            font-size: 15px;
-            transition: color 0.3s;
+            line-height: 1;
         }
 
-        .nav-links a:hover {
-            color: var(--gold);
+        .top-stats {
+            display: flex;
+            gap: 12px;
         }
 
-        .hero {
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .stat-pill.stars {
+            color: var(--text-main);
+        }
+
+        .stat-pill.lightbulbs {
+            background: var(--gold);
+            color: #1a1a1a;
+            border-color: #e5b800;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 600px; /* App width constraint */
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* --- Dashboard Stats --- */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 12px;
             text-align: center;
-            padding: 100px 20px 80px;
-            background: radial-gradient(
-                ellipse at top,
-                #332719 0%,
-                #121722 40%,
-                #0c101a 75%
-            );
+            box-shadow: var(--shadow-sm);
         }
 
-        .tagline {
-            color: var(--gold);
-            letter-spacing: 4px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 25px;
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+            display: block;
         }
 
-        .puzzle-art {
-            width: 310px;
-            max-width: 100%;
-            margin: 0 auto 25px;
-        }
-
-        .hero h1 {
-            font-size: clamp(32px, 6vw, 60px);
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
             line-height: 1.2;
-            max-width: 850px;
-            margin: auto;
         }
 
-        .hero h1 span {
-            color: var(--gold);
+        .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .hero p {
-            max-width: 680px;
-            margin: 25px auto;
-            color: var(--muted);
+        /* --- Section Titles --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* --- Brain Modes Grid --- */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .mode-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        /* Special active border for Math Puzzle (as seen in screenshot) */
+        .mode-card.active {
+            border: 2px solid var(--mode-math);
+        }
+
+        .mode-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .mode-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .mode-level {
+            background: var(--bg);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .mode-title {
+            font-family: 'Playfair Display', serif;
             font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .mode-stats {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mode-stats .star-icon {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #f0ebe1;
+            border-radius: 3px;
+            margin-top: auto;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Mode specific colors */
+        .mode-matchstick .mode-icon { color: var(--mode-matchstick); background: #fdedec; }
+        .mode-matchstick .progress-bar-fill { background: var(--mode-matchstick); }
+        
+        .mode-math .mode-icon { color: var(--mode-math); background: #ebf5fb; }
+        .mode-math .progress-bar-fill { background: var(--mode-math); }
+        
+        .mode-riddle .mode-icon { color: var(--mode-riddle); background: #f4ecf7; }
+        .mode-riddle .progress-bar-fill { background: var(--mode-riddle); }
+        
+        .mode-block .mode-icon { color: var(--mode-block); background: #eafaf1; }
+        .mode-block .progress-bar-fill { background: var(--mode-block); }
+        
+        .mode-memory .mode-icon { color: var(--mode-memory); background: #e8f4f8; }
+        .mode-memory .progress-bar-fill { background: var(--mode-memory); }
+        
+        .mode-word .mode-icon { color: var(--mode-word); background: #fbeee6; }
+        .mode-word .progress-bar-fill { background: var(--mode-word); }
+
+        /* --- Ad Banner --- */
+        .ad-banner {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .ad-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .ad-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .free-badge {
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transform: rotate(10deg);
+        }
+
+        /* --- Information Cards --- */
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
         }
 
         .btn {
             display: inline-block;
-            padding: 15px 30px;
-            margin-top: 15px;
-            background: var(--gold);
-            color: #15110a;
-            border-radius: 10px;
-            font-weight: bold;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
             text-decoration: none;
-            transition: transform 0.3s;
+            font-size: 14px;
+            transition: background 0.3s;
+            width: 100%;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 65px 25px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .section-description {
-            color: var(--muted);
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 35px 25px;
-            text-align: center;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--gold);
-        }
-
-        .feature-icon {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        .feature-card h3 {
-            color: var(--gold);
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .information {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 40px 25px;
-            text-align: center;
-        }
-
-        .information p {
-            color: var(--muted);
-            max-width: 750px;
-            margin: 15px auto;
+            background: #a93226;
         }
 
         .legal-links {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 8px;
         }
 
         .legal-links a {
-            border: 1px solid #41495a;
-            border-radius: 8px;
-            padding: 12px 20px;
-            color: var(--gold);
+            font-size: 12px;
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 14px;
+            padding: 6px 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
 
         .legal-links a:hover {
-            border-color: var(--gold);
+            color: var(--primary);
+            border-color: var(--primary);
         }
 
-        footer {
-            background: #080b12;
-            padding: 40px 20px;
-            text-align: center;
+        /* --- Bottom Navigation Bar (Fixed) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--surface);
             border-top: 1px solid var(--border);
-        }
-
-        .footer-brand {
-            color: var(--gold);
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .footer-links {
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin: 20px 0;
+            justify-content: space-around;
+            padding: 10px 0 20px 0; /* Extra padding for mobile safe areas */
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
         }
 
-        .footer-links a {
-            color: var(--muted);
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-decoration: none;
-            font-size: 14px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            gap: 4px;
+            transition: color 0.2s;
         }
 
-        .footer-links a:hover {
-            color: var(--gold);
+        .nav-item .nav-icon {
+            font-size: 22px;
         }
 
-        .copyright {
-            font-size: 13px;
-            color: var(--muted);
+        .nav-item.active {
+            color: var(--primary);
         }
 
-        @media (max-width: 768px) {
-            nav {
-                justify-content: center;
-                text-align: center;
-            }
+        .nav-item:hover {
+            color: var(--primary);
+        }
 
-            .nav-links {
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .hero {
-                padding: 65px 20px;
-            }
-
-            .features {
+        /* --- Media Queries --- */
+        @media (max-width: 400px) {
+            .modes-grid {
                 grid-template-columns: 1fr;
             }
-
-            .container {
-                padding: 45px 20px;
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            .stat-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                text-align: left;
+                padding: 12px 20px;
+            }
+            .stat-icon {
+                margin-bottom: 0;
             }
         }
     </style>
 </head>
-
 <body>
 
+    <!-- Top Bar -->
     <header>
-        <nav>
-            <a class="brand" href="index.html">
-                Matchstickmindpuzzle
-            </a>
-
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact Support</a>
-                <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="#" class="brand-container" style="text-decoration: none;">
+            <span class="brand-top">MATCHSTICK</span>
+            <span class="brand-main">MIND PUZZLE</span>
+        </a>
+        <div class="top-stats">
+            <div class="stat-pill stars">
+                <span>⭐</span> 35
             </div>
-        </nav>
+            <div class="stat-pill lightbulbs">
+                <span>💡</span> 87
+            </div>
+        </div>
     </header>
 
-    <main>
-
-        <section class="hero">
-
-            <div class="tagline">
-                THINK • MOVE • SOLVE
+    <main class="container">
+        
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <span class="stat-icon">🏆</span>
+                <div class="stat-value">15035</div>
+                <div class="stat-label">Brain Score</div>
             </div>
-
-            <svg class="puzzle-art"
-                 viewBox="0 0 310 110"
-                 xmlns="http://www.w3.org/2000/svg"
-                 role="img"
-                 aria-label="Decorative matchstick puzzle">
-
-                <g stroke="#eac38a"
-                   stroke-width="7"
-                   stroke-linecap="round">
-
-                    <path d="M20 15 H48 M48 15 V50
-                             M20 50 H48 M20 50 V85
-                             M20 85 H48"/>
-
-                    <path d="M115 15 H143
-                             M115 15 V50
-                             M143 15 V50
-                             M115 50 H143
-                             M115 50 V85
-                             M143 50 V85
-                             M115 85 H143"/>
-
-                    <path d="M220 15 H248
-                             M248 15 V50
-                             M220 50 H248
-                             M248 50 V85
-                             M220 85 H248"/>
-
-                </g>
-
-                <g fill="#ff8c42">
-                    <circle cx="20" cy="15" r="4"/>
-                    <circle cx="48" cy="15" r="4"/>
-                    <circle cx="20" cy="50" r="4"/>
-                    <circle cx="20" cy="85" r="4"/>
-
-                    <circle cx="115" cy="15" r="4"/>
-                    <circle cx="143" cy="15" r="4"/>
-                    <circle cx="115" cy="50" r="4"/>
-                    <circle cx="143" cy="50" r="4"/>
-                    <circle cx="115" cy="85" r="4"/>
-
-                    <circle cx="220" cy="15" r="4"/>
-                    <circle cx="248" cy="15" r="4"/>
-                    <circle cx="220" cy="50" r="4"/>
-                    <circle cx="248" cy="50" r="4"/>
-                    <circle cx="220" cy="85" r="4"/>
-                </g>
-
-                <g stroke="#ffba49"
-                   stroke-width="5"
-                   stroke-linecap="round">
-                    <path d="M70 50 H92 M81 39 V61"/>
-                    <path d="M175 44 H197 M175 57 H197"/>
-                </g>
-
-                <text x="277" y="65"
-                      fill="#ffba49"
-                      font-size="40"
-                      font-weight="bold">?</text>
-            </svg>
-
-            <h1>
-                One Matchstick.
-                <span>Endless Possibilities.</span>
-            </h1>
-
-            <p>
-                Welcome to Matchstickmindpuzzle, a world
-                of creative matchstick puzzles, logical
-                challenges and satisfying problem-solving
-                experiences.
-            </p>
-
-            <a class="btn" href="about.html">
-                Discover Our Game
-            </a>
-
+            <div class="stat-card">
+                <span class="stat-icon" style="color: #27ae60;">✅</span>
+                <div class="stat-value">150</div>
+                <div class="stat-label">Stages Done</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon" style="color: #2980b9;">🔲</span>
+                <div class="stat-value">6</div>
+                <div class="stat-label">Brain Modes</div>
+            </div>
         </section>
 
-        <section class="container">
-
-            <h2 class="section-title">
-                Challenge Your Mind
-            </h2>
-
-            <p class="section-description">
-                Discover the fun of looking at problems
-                differently, finding creative solutions
-                and enjoying matchstick puzzles.
-            </p>
-
-            <div class="features">
-
-                <article class="feature-card">
-                    <div class="feature-icon">🧠</div>
-                    <h3>Brain Training</h3>
-                    <p>
-                        Exercise your thinking skills
-                        through engaging puzzle challenges.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🧩</div>
-                    <h3>Logic Puzzles</h3>
-                    <p>
-                        Explore matchstick arrangements
-                        and discover logical solutions.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>Creative Thinking</h3>
-                    <p>
-                        Look beyond the obvious and
-                        discover new ways to solve puzzles.
-                    </p>
-                </article>
-
+        <!-- Brain Modes Section -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Brain Modes (6 IN 1)</h2>
+                <span class="section-subtitle">150 Total Cleared</span>
             </div>
 
-        </section>
-
-        <section class="container">
-
-            <div class="information">
-
-                <h2>Your Privacy Matters</h2>
-
-                <p>
-                    We believe players should have clear
-                    information about their privacy,
-                    applicable terms and available data
-                    deletion options.
-                </p>
-
-                <div class="legal-links">
-
-                    <a href="privacy-policy.html">
-                        Privacy Policy
-                    </a>
-
-                    <a href="terms-and-conditions.html">
-                        Terms &amp; Conditions
-                    </a>
-
-                    <a href="data-deletion.html">
-                        Data Deletion
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="container">
-
-            <div class="information">
-
-                <h2>Need Help?</h2>
-
-                <p>
-                    Have a question, feedback or an issue
-                    with Matchstickmindpuzzle? Visit our
-                    support page to learn how to contact us.
-                </p>
-
-                <a class="btn" href="contact.html">
-                    Contact Support
+            <div class="modes-grid">
+                <!-- Matchstick -->
+                <a href="#" class="mode-card mode-matchstick">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🔥</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Matchstick</h3>
+                    <div class="mode-stats">
+                        26/50 Stages &bull; <span class="star-icon">★</span> 650 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 52%;"></div>
+                    </div>
                 </a>
 
-            </div>
+                <!-- Math Puzzle -->
+                <a href="#" class="mode-card mode-math active">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🧮</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Math Puzzle</h3>
+                    <div class="mode-stats">
+                        25/50 Stages &bull; <span class="star-icon">★</span> 625 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 50%;"></div>
+                    </div>
+                </a>
 
+                <!-- Riddle -->
+                <a href="#" class="mode-card mode-riddle">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🎱</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Riddle</h3>
+                    <div class="mode-stats">
+                        22/50 Stages &bull; <span class="star-icon">★</span> 550 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 44%;"></div>
+                    </div>
+                </a>
+
+                <!-- Block 8x8 -->
+                <a href="#" class="mode-card mode-block">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🧩</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Block 8x8</h3>
+                    <div class="mode-stats">
+                        17/50 Stages &bull; <span class="star-icon">★</span> 425 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 34%;"></div>
+                    </div>
+                </a>
+
+                <!-- Memory Match -->
+                <a href="#" class="mode-card mode-memory">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🧠</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Memory Match</h3>
+                    <div class="mode-stats">
+                        19/50 Stages &bull; <span class="star-icon">★</span> 475 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 38%;"></div>
+                    </div>
+                </a>
+
+                <!-- Word Scramble -->
+                <a href="#" class="mode-card mode-word">
+                    <div class="mode-card-header">
+                        <div class="mode-icon">🔤</div>
+                        <div class="mode-level">L1/100</div>
+                    </div>
+                    <h3 class="mode-title">Word Scramble</h3>
+                    <div class="mode-stats">
+                        41/50 Stages &bull; <span class="star-icon">★</span> 1025 Pts
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 82%;"></div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Sponsored Ad Banner -->
+        <div class="ad-banner">
+            <div class="free-badge">FREE</div>
+            <div class="ad-badge">AD</div>
+            <div class="ad-text">Sponsored Ad Banner (320x50)</div>
+        </div>
+
+        <!-- Privacy & Support Info -->
+        <section class="info-card">
+            <h2>Your Privacy Matters</h2>
+            <p>We believe players should have clear information about their privacy, applicable terms, and available data deletion options.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Data Deletion</a>
+            </div>
+        </section>
+
+        <section class="info-card">
+            <h2>Need Help?</h2>
+            <p>Have a question, feedback, or an issue with Matchstick Mind Puzzle? Visit our support page to learn how to contact us.</p>
+            <a class="btn" href="#">Contact Support</a>
         </section>
 
     </main>
 
-    <footer>
-
-        <div class="footer-brand">
-            Matchstickmindpuzzle
-        </div>
-
-        <p>Think differently. Play creatively.</p>
-
-        <div class="footer-links">
-
-            <a href="index.html">Home</a>
-
-            <a href="about.html">About Us</a>
-
-            <a href="contact.html">Contact Support</a>
-
-            <a href="privacy-policy.html">
-                Privacy Policy
-            </a>
-
-            <a href="terms-and-conditions.html">
-                Terms &amp; Conditions
-            </a>
-
-            <a href="data-deletion.html">
-                Data Deletion
-            </a>
-
-        </div>
-
-        <p class="copyright">
-            &copy; 2026 Matchstickmindpuzzle.
-            All rights reserved.
-        </p>
-
-    </footer>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>League</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🛒</span>
+            <span>Shop</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+        </a>
+    </nav>
 
 </body>
 </html>
