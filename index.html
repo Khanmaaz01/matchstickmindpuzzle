@@ -1,10 +1,13 @@
+Here is your updated, publication-ready **`index.html`** — keeping your exact layout and artwork while standardizing the brand name (`MatchStick Mind Puzzle` / `MatchStick Mind Puzzle Studio`), adding `Terms & Conditions` to the top navigation, and updating the **Memory Match** and **Block 8×8** descriptions to accurately reflect your timer-free, move-based gameplay:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matchstickmindpuzzle | Official Website</title>
-    <meta name="description" content="Welcome to Matchstickmindpuzzle, a matchstick puzzle game designed for logic, creative thinking and brain challenges.">
+    <title>MatchStick Mind Puzzle | Official Website</title>
+    <meta name="description" content="Welcome to MatchStick Mind Puzzle, a brain-training puzzle game featuring matchstick challenges, math puzzles, riddles, Block 8x8, Memory Match, and Word Scramble.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#fdfaf6">
 
@@ -48,7 +51,6 @@
             line-height: 1.7;
         }
 
-        /* --- Header / Navigation --- */
         header {
             background: var(--bg);
             padding: 20px 24px;
@@ -103,7 +105,6 @@
             color: var(--primary);
         }
 
-        /* --- Hero Section --- */
         .hero {
             text-align: center;
             padding: 80px 20px 60px;
@@ -164,14 +165,12 @@
             transform: translateY(-2px);
         }
 
-        /* --- Generic Container --- */
         .container {
             max-width: 1000px;
             margin: auto;
             padding: 60px 24px;
         }
 
-        /* --- About Section --- */
         .about-section {
             text-align: center;
             background: var(--surface);
@@ -227,7 +226,6 @@
             color: var(--text-muted);
         }
 
-        /* --- Game Modes Section --- */
         .modes-section {
             padding-top: 20px;
         }
@@ -280,7 +278,6 @@
             color: var(--text-muted);
         }
 
-        /* Mode specific colors */
         .mode-matchstick .mode-icon-wrapper { color: var(--mode-matchstick); background: #fdedec; }
         .mode-math .mode-icon-wrapper { color: var(--mode-math); background: #ebf5fb; }
         .mode-riddle .mode-icon-wrapper { color: var(--mode-riddle); background: #f4ecf7; }
@@ -288,7 +285,6 @@
         .mode-memory .mode-icon-wrapper { color: var(--mode-memory); background: #e8f4f8; }
         .mode-word .mode-icon-wrapper { color: var(--mode-word); background: #fbeee6; }
 
-        /* --- Footer --- */
         footer {
             background: var(--surface);
             text-align: center;
@@ -337,7 +333,6 @@
             color: var(--text-muted);
         }
 
-        /* --- Media Queries --- */
         @media (max-width: 768px) {
             header {
                 flex-direction: column;
@@ -365,7 +360,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation -->
     <header>
         <a href="index.html" class="brand-container">
             <span class="brand-top">MATCHSTICK</span>
@@ -376,15 +370,14 @@
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Support</a>
             <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
         <section class="hero">
             <div class="tagline">THINK • MOVE • SOLVE</div>
 
-            <!-- Original SVG Artwork -->
             <svg class="puzzle-art" viewBox="0 0 310 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative matchstick puzzle">
                 <g stroke="#c0392b" stroke-width="7" stroke-linecap="round" opacity="0.8">
                     <path d="M20 15 H48 M48 15 V50 M20 50 H48 M20 50 V85 M20 85 H48"/>
@@ -409,92 +402,83 @@
             </svg>
 
             <h1>One Matchstick. <br><span>Endless Possibilities.</span></h1>
-            <p>Welcome to Matchstickmindpuzzle, a world of creative matchstick puzzles, logical challenges and satisfying problem-solving experiences.</p>
+            <p>Welcome to MatchStick Mind Puzzle, a world of creative matchstick puzzles, logical challenges, and satisfying problem-solving experiences.</p>
             <a class="btn" href="about.html">Discover Our Game</a>
         </section>
 
         <div class="container">
-            <!-- About the Game Section -->
             <section class="about-section">
                 <h2 class="section-title">Challenge Your Mind</h2>
-                <p class="section-description">Discover the fun of looking at problems differently, finding creative solutions, and enjoying a game designed to keep your brain sharp.</p>
+                <p class="section-description">Discover the fun of looking at problems differently, finding creative solutions, and enjoying a game designed to keep your brain sharp at your own pace.</p>
                 
                 <div class="features-grid">
                     <div class="feature-item">
                         <div class="feature-icon">🧠</div>
                         <h3>Brain Training</h3>
-                        <p>Exercise your thinking skills through engaging daily puzzle challenges.</p>
+                        <p>Exercise your thinking skills through engaging puzzle stages across 6 modes.</p>
                     </div>
                     <div class="feature-item">
                         <div class="feature-icon">🧩</div>
                         <h3>Logic Puzzles</h3>
-                        <p>Explore matchstick arrangements and discover logical solutions.</p>
+                        <p>Explore matchstick arrangements and discover clever, logical solutions.</p>
                     </div>
                     <div class="feature-item">
                         <div class="feature-icon">💡</div>
                         <h3>Creative Thinking</h3>
-                        <p>Look beyond the obvious and discover new ways to solve problems.</p>
+                        <p>Look beyond the obvious and discover new ways to solve every challenge.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- 6 Game Modes Section -->
             <section class="modes-section">
                 <div class="modes-header">
                     <h2 class="section-title">6 Brain Modes in 1 Game</h2>
-                    <p class="section-description">Matchstickmindpuzzle isn't just about matchsticks. Explore 6 unique game modes designed to test every aspect of your cognitive skills.</p>
+                    <p class="section-description">MatchStick Mind Puzzle isn't just about matchsticks. Explore 6 unique game modes designed to test every aspect of your cognitive skills.</p>
                 </div>
 
                 <div class="modes-grid">
-                    <!-- 1. Matchstick -->
                     <div class="mode-card mode-matchstick">
                         <div class="mode-icon-wrapper">🔥</div>
                         <h3>Matchstick</h3>
-                        <p>Solve classic visual puzzles by moving, removing, or adding a single matchstick to make the equation or shape correct.</p>
+                        <p>Solve classic visual puzzles by moving, removing, or adding matchsticks to make the equation or geometric shape correct.</p>
                     </div>
 
-                    <!-- 2. Math Puzzle -->
                     <div class="mode-card mode-math">
                         <div class="mode-icon-wrapper">🧮</div>
                         <h3>Math Puzzle</h3>
-                        <p>Challenge your arithmetic and problem-solving skills with quick-fire numerical equations and logic grids.</p>
+                        <p>Challenge your arithmetic and problem-solving skills with numerical equations and logic grids.</p>
                     </div>
 
-                    <!-- 3. Riddle -->
                     <div class="mode-card mode-riddle">
                         <div class="mode-icon-wrapper">🎱</div>
                         <h3>Riddle</h3>
                         <p>Test your lateral thinking with tricky word riddles and brain-teasers that require you to think outside the box.</p>
                     </div>
 
-                    <!-- 4. Block 8x8 -->
                     <div class="mode-card mode-block">
                         <div class="mode-icon-wrapper">🧩</div>
-                        <h3>Block 8x8</h3>
-                        <p>A spatial reasoning challenge where you must strategically fit blocks into an 8x8 grid without overlapping.</p>
+                        <h3>Block 8&times;8</h3>
+                        <p>A spatial reasoning challenge where you strategically place, rotate, and hold blocks on an 8&times;8 grid to clear full rows and columns.</p>
                     </div>
 
-                    <!-- 5. Memory Match -->
                     <div class="mode-card mode-memory">
                         <div class="mode-icon-wrapper">🧠</div>
                         <h3>Memory Match</h3>
-                        <p>Improve your short-term memory and concentration by finding and matching identical pairs in the shortest time possible.</p>
+                        <p>Improve your short-term memory and concentration by finding and matching identical pairs in as few moves as possible.</p>
                     </div>
 
-                    <!-- 6. Word Scramble -->
                     <div class="mode-card mode-word">
                         <div class="mode-icon-wrapper">🔤</div>
                         <h3>Word Scramble</h3>
-                        <p>Unscramble jumbled letters to form the correct words. A great way to expand your vocabulary and spelling skills.</p>
+                        <p>Unscramble jumbled letters to form the correct words and sharpen your vocabulary and spelling skills.</p>
                     </div>
                 </div>
             </section>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
-        <a href="index.html" class="footer-brand">Matchstickmindpuzzle</a>
+        <a href="index.html" class="footer-brand">MatchStick Mind Puzzle</a>
         <p class="footer-tagline">Think differently. Play creatively.</p>
         
         <div class="footer-links">
@@ -505,8 +489,9 @@
             <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
 
-        <p class="copyright">&copy; 2026 Matchstickmindpuzzle. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 MatchStick Mind Puzzle Studio. All rights reserved.</p>
     </footer>
 
 </body>
 </html>
+```
