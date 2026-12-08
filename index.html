@@ -6,7 +6,7 @@
     <title>Matchstick Mind Puzzle | Official Game</title>
     <meta name="description" content="Play Matchstick Mind Puzzle. Exercise your brain with 6 exciting game modes including Math Puzzles, Riddles, Memory Match, and more.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#f5f0ea">
+    <meta name="theme-color" content="#fdfaf6">
 
     <!-- Google Fonts for the App-like look -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +67,7 @@
         .brand-container {
             display: flex;
             flex-direction: column;
+            text-decoration: none;
         }
 
         .brand-top {
@@ -84,7 +85,6 @@
             color: var(--primary);
             font-weight: 800;
             letter-spacing: 0.5px;
-            text-decoration: none;
             line-height: 1;
         }
 
@@ -114,6 +114,26 @@
             background: var(--gold);
             color: #1a1a1a;
             border-color: #e5b800;
+        }
+
+        /* --- Desktop Nav Links --- */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
         }
 
         /* --- Main Container --- */
@@ -378,6 +398,7 @@
             font-size: 14px;
             transition: background 0.3s;
             width: 100%;
+            text-align: center;
         }
 
         .btn:hover {
@@ -399,11 +420,26 @@
             background: var(--bg);
             border-radius: 8px;
             border: 1px solid var(--border);
+            transition: all 0.2s;
         }
 
         .legal-links a:hover {
             color: var(--primary);
             border-color: var(--primary);
+        }
+
+        /* --- Footer Links --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
         }
 
         /* --- Bottom Navigation Bar (Fixed) --- */
@@ -446,7 +482,15 @@
         }
 
         /* --- Media Queries --- */
-        @media (max-width: 400px) {
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .top-stats {
+                margin-top: 10px;
+            }
             .modes-grid {
                 grid-template-columns: 1fr;
             }
@@ -470,10 +514,21 @@
 
     <!-- Top Bar -->
     <header>
-        <a href="#" class="brand-container" style="text-decoration: none;">
+        <a href="index.html" class="brand-container">
             <span class="brand-top">MATCHSTICK</span>
             <span class="brand-main">MIND PUZZLE</span>
         </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="footer-links" style="margin: 0;">
+            <a href="index.html" style="color: var(--primary);">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        </div>
+
+        <!-- Top Stats -->
         <div class="top-stats">
             <div class="stat-pill stars">
                 <span>⭐</span> 35
@@ -617,37 +672,49 @@
             <h2>Your Privacy Matters</h2>
             <p>We believe players should have clear information about their privacy, applicable terms, and available data deletion options.</p>
             <div class="legal-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms & Conditions</a>
-                <a href="#">Data Deletion</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-and-conditions.html">Terms & Conditions</a>
             </div>
         </section>
 
         <section class="info-card">
             <h2>Need Help?</h2>
             <p>Have a question, feedback, or an issue with Matchstick Mind Puzzle? Visit our support page to learn how to contact us.</p>
-            <a class="btn" href="#">Contact Support</a>
+            <a class="btn" href="contact.html">Contact Support</a>
         </section>
 
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Think differently. Play creatively.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Matchstickmindpuzzle. All rights reserved.</p>
+    </footer>
+
+    <!-- Bottom Navigation (Mobile App style) -->
     <nav class="bottom-nav">
-        <a href="#" class="nav-item active">
+        <a href="index.html" class="nav-item active">
             <span class="nav-icon">🏠</span>
             <span>Home</span>
         </a>
-        <a href="#" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>League</span>
+        <a href="about.html" class="nav-item">
+            <span class="nav-icon">ℹ️</span>
+            <span>About</span>
         </a>
-        <a href="#" class="nav-item">
-            <span class="nav-icon">🛒</span>
-            <span>Shop</span>
+        <a href="contact.html" class="nav-item">
+            <span class="nav-icon">✉️</span>
+            <span>Contact</span>
         </a>
-        <a href="#" class="nav-item">
-            <span class="nav-icon">⚙️</span>
-            <span>Settings</span>
+        <a href="privacy-policy.html" class="nav-item">
+            <span class="nav-icon">🔒</span>
+            <span>Privacy</span>
         </a>
     </nav>
 
