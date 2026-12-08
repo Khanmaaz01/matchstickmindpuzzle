@@ -1,10 +1,15 @@
+Analyzed AboutScreen.tsx:L265-305
+
+Here is your updated, publication-ready **`about.html`** — keeping your exact design while standardizing the app/studio naming (`MatchStick Mind Puzzle` / `MatchStick Mind Puzzle Studio`) and accurately describing all 6 puzzle modes in your game:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Matchstickmindpuzzle</title>
-    <meta name="description" content="Discover the thinking behind Matchstickmindpuzzle.">
+    <title>About Us | MatchStick Mind Puzzle</title>
+    <meta name="description" content="Discover the thinking behind MatchStick Mind Puzzle.">
     <meta name="theme-color" content="#fdfaf6">
 
     <!-- Google Fonts -->
@@ -26,7 +31,6 @@
             --text-main: #2c2c2c;
             --text-muted: #7f8c8d;
             --border: #f0ebe1;
-            
             --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
         }
@@ -36,10 +40,9 @@
             background-color: var(--bg);
             color: var(--text-main);
             line-height: 1.75;
-            padding-bottom: 80px; /* Space for mobile nav */
+            padding-bottom: 80px;
         }
 
-        /* --- Header / Top Bar --- */
         header {
             background: var(--bg);
             padding: 20px 24px;
@@ -76,7 +79,6 @@
             line-height: 1;
         }
 
-        /* --- Main Content Area --- */
         .hero {
             text-align: center;
             padding: 40px 20px 20px;
@@ -110,7 +112,6 @@
             padding: 20px 24px 60px;
         }
 
-        /* --- Content Panel --- */
         .panel {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -132,10 +133,19 @@
             margin-top: 10px;
         }
 
-        p {
+        p, li {
             color: #4a4a4a;
             font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        ul {
+            padding-left: 20px;
             margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 6px;
         }
 
         a {
@@ -169,7 +179,6 @@
             text-decoration: none;
         }
 
-        /* --- Footer Links --- */
         footer {
             text-align: center;
             padding: 40px 20px;
@@ -202,7 +211,6 @@
             margin-top: 16px;
         }
 
-        /* --- Bottom Navigation --- */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -256,13 +264,11 @@
 </head>
 <body>
 
-    <!-- Top Bar -->
     <header>
         <a href="index.html" class="brand-container">
             <span class="brand-top">MATCHSTICK</span>
             <span class="brand-main">MIND PUZZLE</span>
         </a>
-        <!-- Desktop Navigation Links -->
         <div class="footer-links" style="margin: 0;">
             <a href="index.html">Home</a>
             <a href="about.html" style="color: var(--primary);">About Us</a>
@@ -275,28 +281,35 @@
     <section class="hero">
         <div class="eyebrow">THINK • MOVE • SOLVE</div>
         <h1>About Us</h1>
-        <p>Discover the thinking behind Matchstickmindpuzzle.</p>
+        <p>Discover the thinking behind MatchStick Mind Puzzle.</p>
     </section>
 
     <main>
         <article class="panel">
-            <h2>Welcome to Matchstickmindpuzzle</h2>
-            <p>Matchstickmindpuzzle is a puzzle game built around a simple idea: a small change can make a big difference. Matchstick arrangements invite players to look at a problem from a new perspective and explore possible solutions.</p>
+            <h2>Welcome to MatchStick Mind Puzzle</h2>
+            <p><strong>MatchStick Mind Puzzle</strong> is crafted by <strong>MatchStick Mind Puzzle Studio</strong> around a simple idea: a small change can make a big difference. Moving a single matchstick or looking at a grid from a fresh angle opens up satisfying solutions.</p>
 
-            <h2>Our Approach</h2>
-            <p>Our aim is to make logic puzzles approachable, enjoyable and satisfying. Rather than relying on speed alone, matchstick puzzles encourage observation, patience and creative problem-solving.</p>
+            <h2>6 Brain-Training Modes</h2>
+            <p>Alongside classic matchstick equation and shape puzzles, the game brings together six distinct logic challenges designed for thoughtful, unhurried play:</p>
+            <ul>
+                <li><strong>Matchstick Puzzles:</strong> Move, add, or remove sticks to fix equations and geometric shapes.</li>
+                <li><strong>Math Challenge:</strong> Quick-thinking arithmetic and number logic stages.</li>
+                <li><strong>Logic Riddles:</strong> Lateral-thinking riddles and clever wordplay.</li>
+                <li><strong>Block 8&times;8:</strong> Strategic block placement, rotation, and line clearing.</li>
+                <li><strong>Memory Pairs:</strong> Pattern recall and card-matching challenges.</li>
+                <li><strong>Word Scramble:</strong> Vocabulary and letter-unscrambling puzzles.</li>
+            </ul>
 
             <h2>Think. Move. Solve.</h2>
-            <p>Whether you enjoy a quick challenge or prefer to spend time exploring a puzzle, we hope the game offers an engaging way to unwind and think creatively.</p>
+            <p>Rather than relying on stressful countdown timers, MatchStick Mind Puzzle encourages careful observation, patience, and creative problem-solving—whether you play for a quick break or dive into harder stages.</p>
 
             <h2>Get in Touch</h2>
-            <p>We welcome feedback, suggestions and reports of problems. Please visit our <a href="contact.html">Contact Support</a> page for assistance. You can also read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-and-conditions.html">Terms &amp; Conditions</a>.</p>
+            <p>We welcome feedback, suggestions, and bug reports. Visit our <a href="contact.html">Contact Support</a> page or email <a href="mailto:matchstickmindpuzzle@gmail.com">matchstickmindpuzzle@gmail.com</a>. You can also review our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-and-conditions.html">Terms &amp; Conditions</a>.</p>
 
             <a class="btn" href="index.html">Back to Home</a>
         </article>
     </main>
 
-    <!-- Footer -->
     <footer>
         <a href="index.html" class="brand-container" style="align-items: center;">
             <span class="brand-top">MATCHSTICK</span>
@@ -311,10 +324,9 @@
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
         </div>
-        <p class="footer-copy">&copy; 2026 Matchstickmindpuzzle. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 MatchStick Mind Puzzle Studio. All rights reserved.</p>
     </footer>
 
-    <!-- Bottom Navigation (Mobile App style) -->
     <nav class="bottom-nav">
         <a href="index.html" class="nav-item">
             <span class="nav-icon">🏠</span>
@@ -336,3 +348,4 @@
 
 </body>
 </html>
+```
